@@ -13,7 +13,7 @@ class AdminMenu extends Model
 
     public static function onAfterDelete($menu)
     {
-		static::where(['parent_id' => $menu['id']])->update(['parent_id' => $menu['parent_id']]);
+        static::where(['parent_id' => $menu['id']])->update(['parent_id' => $menu['parent_id']]);
     }
 
     protected function treeInit()
@@ -88,8 +88,10 @@ class AdminMenu extends Model
 
             $prmission = null;
 
+            $menuUrl = strtolower((string) $menu['url']);
+
             foreach ($allPermissions as $pm) {
-                if ($pm['url'] == $menu['url']) {
+                if (strtolower((string) $pm['url']) === $menuUrl) {
                     $prmission = $pm;
                     break;
                 }
