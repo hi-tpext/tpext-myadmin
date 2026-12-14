@@ -162,6 +162,11 @@ class Role extends Controller
             $urlBase = '';
             $ids = [];
             $controllerPermList = $this->permModel->order('controller,action')->select();
+            foreach ($controllerPermList as &$cp) {
+                $cp['url'] = strtolower((string) $cp['url']);
+            }
+            unset($cp);
+
             $menuUlrs = [];
             $allPerIds = [];
             $perIds = [];
@@ -181,6 +186,12 @@ class Role extends Controller
             if ($isEdit) {
                 $allPerIds = $this->rolePermModel->where(['role_id' => $data['id']])->column('permission_id');
             }
+
+            foreach ($tree as &$tr) {
+                $tr['url'] = strtolower((string) $tr['url']);
+                $menuUlrs[] = $tr['url'];
+            }
+            unset($tr);
 
             foreach ($tree as $tr) {
                 $menuUlrs[] = $tr['url'];
