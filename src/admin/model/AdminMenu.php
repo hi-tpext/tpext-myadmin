@@ -90,8 +90,10 @@ class AdminMenu extends Model
 
             $prmission = null;
 
+            $menuUrl = strtolower((string) $menu['url']);
+
             foreach ($allPermissions as $pm) {
-                if ($pm['url'] == $menu['url']) {
+                if (strtolower((string) $pm['url']) === $menuUrl) {
                     $prmission = $pm;
                     break;
                 }
