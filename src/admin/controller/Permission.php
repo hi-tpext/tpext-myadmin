@@ -103,7 +103,7 @@ class Permission extends Controller
             }
 
             foreach ($modController['controllers'] as $controller => $info) {
-                $contrl = preg_replace('/.+?\\\controller\\\(.+)$/', '$1', $controller);
+                $contrl = preg_replace('/.+?\\\controller\\\(.+?)(controller)?$/i', '$1', $controller);
                 if (strpos($contrl, '\\') !== false) {
                     $arr = explode('\\', $contrl);
                     $controllerName = $arr[1];
