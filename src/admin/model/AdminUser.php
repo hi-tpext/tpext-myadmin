@@ -83,6 +83,10 @@ class AdminUser extends Model
      */
     public function passValidate($savedCryptPwd, $savedSalt, $inputPwd)
     {
+        if (empty($savedCryptPwd) || empty($inputPwd)) {
+            return false;
+        }
+
         if ($savedSalt == 'pwd_hash') {
             return password_verify($inputPwd, $savedCryptPwd);
         }
